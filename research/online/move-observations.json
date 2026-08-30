@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "scope": "chess.com-online",
+  "moves": [
+    {
+      "id": "local-white-pawn-d2-d4",
+      "actor": "local",
+      "logicalMove": {
+        "color": "white",
+        "piece": "pawn",
+        "from": "d2",
+        "to": "d4"
+      },
+      "classMutation": {
+        "oldClass": "piece wp square-42",
+        "newClass": "piece wp square-44"
+      },
+      "observedTransientClasses": [
+        "piece wp square-42 dragging",
+        "piece wp dragging",
+        "piece wp dragging square-42"
+      ]
+    },
+    {
+      "id": "remote-black-knight-b8-c6",
+      "actor": "remote",
+      "logicalMove": {
+        "color": "black",
+        "piece": "knight",
+        "from": "b8",
+        "to": "c6"
+      },
+      "classMutation": {
+        "oldClass": "piece bn square-28",
+        "newClass": "piece bn square-36"
+      }
+    }
+  ],
+  "ignoredVisualClassMutations": [
+    {
+      "oldClass": "element-pool",
+      "newClass": "highlight square-71"
+    },
+    {
+      "oldClass": "highlight square-33",
+      "newClass": "element-pool"
+    }
+  ],
+  "observedChildListNoise": [
+    "child-list added",
+    "child-list removed"
+  ]
+}

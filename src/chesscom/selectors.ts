@@ -1,0 +1,52 @@
+export const SELECTORS = {
+  BOARD_LAYOUT: "#board-layout-chessboard",
+  BOARD: "wc-chess-board#board-single",
+  PIECE: ".piece",
+  CLOCK: ".clock-component",
+  ACTIVE_CLOCK: ".clock-component.clock-player-turn",
+  CLOCK_TIME: '.clock-time-monospace[role="timer"]',
+  CAPTURED: "wc-captured-pieces",
+  CAPTURED_ENTRY: '[class*="captured-pieces-"]',
+  CAPTURED_SCORE: ".captured-pieces-score",
+  PLAYER_TOP: "#board-layout-player-top",
+  PLAYER_BOTTOM: "#board-layout-player-bottom",
+  PLAYER_USERNAME: '[data-test-element="user-tagline-username"]',
+  PLAYER_RATING: '[class*="cc-user-rating-"]',
+  AUTHENTICATED_MEMBER_LINK: 'a.sidebar-link.cc-button-component[href*="/member/"]',
+  MOVE_HISTORY_WRAPPER: 'wc-mode-swap-move-list[board-id="board-single"]',
+  MOVE_HISTORY_LIST: 'wc-simple-move-list.move-list.chessboard-pkg-move-list-component[board-id="board-single"]',
+  MOVE_HISTORY_ROWS: '.main-line-row.move-list-row[data-whole-move-number]',
+  MOVE_HISTORY_WHITE_NODE: '.node.white-move.main-line-ply[data-node]',
+  MOVE_HISTORY_BLACK_NODE: '.node.black-move.main-line-ply[data-node]',
+  MOVE_HISTORY_CONTENT: ".node-highlight-content",
+  MOVE_HISTORY_WHITE_CONTENT: ".node-highlight-content",
+  MOVE_HISTORY_BLACK_CONTENT: ".node-highlight-content",
+} as const;
+
+export const CLASS_NAMES = {
+  DRAGGING: "dragging",
+  CLOCK_WHITE: "clock-white",
+  CLOCK_BLACK: "clock-black",
+  CLOCK_TOP: "clock-top",
+  CLOCK_BOTTOM: "clock-bottom",
+  PIECES: {
+    wp: { color: "white", type: "pawn" },
+    wn: { color: "white", type: "knight" },
+    wb: { color: "white", type: "bishop" },
+    wr: { color: "white", type: "rook" },
+    wq: { color: "white", type: "queen" },
+    wk: { color: "white", type: "king" },
+    bp: { color: "black", type: "pawn" },
+    bn: { color: "black", type: "knight" },
+    bb: { color: "black", type: "bishop" },
+    br: { color: "black", type: "rook" },
+    bq: { color: "black", type: "queen" },
+    bk: { color: "black", type: "king" },
+  },
+} as const;
+
+export const ATTRIBUTE_NAMES = {
+  CLASS: "class",
+  ID: "id",
+  PLAYER_COLOR: "player-color",
+} as const;

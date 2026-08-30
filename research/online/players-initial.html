@@ -1,0 +1,66 @@
+<!--
+  PREUVES DOM CHESS.COM ONLINE — PAS UN OUTERHTML COMPLET
+
+  Les sélecteurs de zones joueurs déjà observés sont :
+  - #board-layout-player-top avec .player-component.player-top
+  - #board-layout-player-bottom avec .player-component.player-bottom
+  - [data-test-element="user-tagline-username"] pour les noms d’utilisateur
+
+  Un fragment réel de username/rating portant le suffixe CSS "white" a été
+  fourni séparément :
+
+  <div
+    role="button"
+    tabindex="0"
+    class="cc-text-medium-bold cc-user-username-component cc-user-username-white"
+    data-test-element="user-tagline-username"
+  >
+    sofianrezazgui
+  </div>
+  <div class="cc-text-medium cc-user-rating-white">
+    (402)
+  </div>
+
+  Un smoke live ultérieur a établi que sofianrezazgui jouait les Noirs dans
+  cette partie. Le suffixe cc-user-username-white ne décrit donc pas de façon
+  fiable la couleur échiquéenne du joueur. Sa fonction de présentation exacte
+  reste inconnue. Les suffixes cc-user-username-white|black et
+  cc-user-rating-white|black ne sont jamais utilisés comme signaux de couleur.
+
+  Une inspection manuelle d’une vraie page de partie Online, exécutée hors de
+  #board-layout-player-top et #board-layout-player-bottom, a trouvé exactement
+  les trois liens /member/ suivants :
+
+  1. Compte connecté / sidebar
+     href  : https://www.chess.com/member/dalkoniow
+     class : sidebar-link cc-button-component
+     text  : Dalkoniow
+
+  2. Joueur de la partie
+     href  : https://www.chess.com/member/varaa2
+     class : user-username username
+     text  : varaa2
+
+  3. Joueur de la partie
+     href  : https://www.chess.com/member/dalkoniow
+     class : user-username username
+     text  : Dalkoniow
+
+  Le signal indépendant retenu pour le compte authentifié est donc :
+  a.sidebar-link.cc-button-component[href*="/member/"]
+
+  Un autre smoke live a confirmé l’identité Dalkoniow en position bottom avec
+  une horloge clock-bottom.clock-black, tandis que son username portait le
+  suffixe visuel "white". Après e2 -> e4, BoardRelay lisait Turn: black,
+  Clock white: 9:58 et Clock black: 8:59. Ces signaux indépendants confirment
+  la couleur noire donnée par l’horloge et réfutent le suffixe username comme
+  signal échiquéen. Les logs post-correctif restent à capturer séparément.
+
+  Seule la forme absolue ci-dessus a été observée manuellement. La prise en
+  charge d’un href relatif est une règle de robustesse testée, pas une nouvelle
+  observation live.
+
+  TODO / UNCONFIRMED : fournir l’outerHTML réel complet des deux zones joueurs
+  et du lien de sidebar. Aucune hiérarchie ou attribut supplémentaire n’est
+  déduit des champs observés ci-dessus.
+-->

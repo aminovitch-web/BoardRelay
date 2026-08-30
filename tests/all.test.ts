@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
+import "./ChessComOnlineAdapter.test.js";
+import "./ChessComOnlineLifecycle.test.js";
+import "./ChessGameState.test.js";
+import "./ChessHistoryReconstructor.test.js";
+import "./boardReader.test.js";
+import "./boardSnapshot.test.js";
+import "./capturedPiecesReader.test.js";
+import "./chessBoardProjection.test.js";
+import "./chessDiagnostics.test.js";
+import "./chessReconstructionDiagnostics.test.js";
+import "./chessSpecialMoves.test.js";
+import "./chessTransitionMatcher.test.js";
+import "./clockObserver.test.js";
+import "./clockReader.test.js";
+import "./contentBootstrap.test.js";
+import "./diffBoardSnapshots.test.js";
+import "./engineHostBackground.test.js";
+import "./firefoxPackage.test.js";
+import "./gameContext.test.js";
+import "./lifecycleDiagnostics.test.js";
+import "./logger.test.js";
+import "./modeGuard.test.js";
+import "./monotonicTime.test.js";
+import "./moveHistoryObserver.test.js";
+import "./moveHistoryReader.test.js";
+import "./moveObserver.test.js";
+import "./onlineDiagnostics.test.js";
+import "./overlayController.test.js";
+import "./playerContextReader.test.js";
+import "./playerDiagnostics.test.js";
+import "./runtimeEngineController.test.js";
+import "./squareParser.test.js";
+import "./stockfishController.test.js";
+import "./stockfishWorkerHost.test.js";
+import "./stockfishWorkerTransport.test.js";
+import "./uciParser.test.js";
+
+test("the Node test harness runs", () => {
+  assert.equal(1 + 1, 2);
+});

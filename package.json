@@ -1,0 +1,26 @@
+{
+  "name": "boardrelay",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:clean && npm run build:types && npm run build:chess-runtime && npm run build:engine-assets && npm run build:firefox && npm run build:verify",
+    "build:clean": "node scripts/clean-dist.mjs",
+    "build:types": "tsc -p tsconfig.build.json",
+    "build:chess-runtime": "node scripts/copy-chess-runtime.mjs",
+    "build:engine-assets": "node scripts/vendor-stockfish.mjs",
+    "build:firefox": "node scripts/copy-firefox-assets.mjs",
+    "build:verify": "node scripts/verify-firefox-dist.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:compile": "tsc -p tsconfig.test.json",
+    "test": "npm run test:compile && node --test .test-dist/tests/all.test.js"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "stockfish": "^18.0.8",
+    "typescript": "^7.0.2"
+  }
+}

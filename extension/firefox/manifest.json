@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "BoardRelay",
+  "version": "0.1.1",
+  "description": "Chess.com Online DOM smoke-test diagnostics for BoardRelay.",
+  "content_scripts": [
+    {
+      "matches": ["https://www.chess.com/*"],
+      "js": ["content-loader.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "background": {
+    "scripts": ["extension/engineHostBackground.js"],
+    "type": "module"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "extension/contentMain.js",
+        "extension/contentBootstrap.js",
+        "extension/ChessComOnlineLifecycle.js",
+        "extension/gameContext.js",
+        "chess/ChessGameState.js",
+        "chess/ChessHistoryReconstructor.js",
+        "chess/chessBoardProjection.js",
+        "chess/chessDiagnostics.js",
+        "chess/chessJs.js",
+        "chess/chessReconstructionDiagnostics.js",
+        "chess/chessTransitionMatcher.js",
+        "chesscom/ChessComOnlineAdapter.js",
+        "chesscom/boardReader.js",
+        "chesscom/capturedPiecesReader.js",
+        "chesscom/clockObserver.js",
+        "chesscom/clockReader.js",
+        "chesscom/moveHistoryObserver.js",
+        "chesscom/moveHistoryReader.js",
+        "chesscom/moveObserver.js",
+        "chesscom/onlineDiagnostics.js",
+        "chesscom/playerContextReader.js",
+        "chesscom/playerDiagnostics.js",
+        "chesscom/selectors.js",
+        "chesscom/squareParser.js",
+        "diagnostics/lifecycleDiagnostics.js",
+        "diagnostics/logger.js",
+        "diagnostics/monotonicTime.js",
+        "engine/engineDiagnostics.js",
+        "engine/engineHostProtocol.js",
+        "engine/engineTypes.js",
+        "engine/runtimeEngineController.js",
+        "engine/modeGuard.js",
+        "engine/stockfish-18-lite-single.js",
+        "engine/stockfish-18-lite-single.wasm",
+        "game/boardSnapshot.js",
+        "game/diffBoardSnapshots.js",
+        "overlay/overlayController.js",
+        "overlay/overlayTypes.js"
+      ],
+      "matches": ["https://www.chess.com/*"]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "scope": "chess.com-online",
+  "mutationRecordOrderIsContract": false,
+  "captures": [
+    {
+      "id": "black-pawn-e6xd5-white-knight",
+      "logicalCapture": {
+        "color": "black",
+        "piece": "pawn",
+        "from": "e6",
+        "to": "d5",
+        "captured": {
+          "color": "white",
+          "piece": "knight",
+          "square": "d5"
+        }
+      },
+      "classTransitions": [
+        {
+          "role": "captured-piece",
+          "oldClass": "piece wn square-45",
+          "newClass": "element-pool"
+        },
+        {
+          "role": "capturing-piece",
+          "oldClass": "piece bp square-56",
+          "newClass": "piece bp square-45"
+        }
+      ]
+    }
+  ],
+  "capturedPiecesDom": {
+    "component": "wc-captured-pieces",
+    "observations": [
+      {
+        "player": "white",
+        "classToken": "captured-pieces-b-2-pawns",
+        "meaning": {
+          "capturedColor": "black",
+          "piece": "pawn",
+          "count": 2
+        }
+      },
+      {
+        "player": "black",
+        "classToken": "captured-pieces-w-bishop",
+        "meaning": {
+          "capturedColor": "white",
+          "piece": "bishop",
+          "count": 1
+        }
+      },
+      {
+        "player": "black",
+        "classToken": "captured-pieces-w-knight",
+        "meaning": {
+          "capturedColor": "white",
+          "piece": "knight",
+          "count": 1
+        }
+      },
+      {
+        "player": "black",
+        "classToken": "captured-pieces-score",
+        "text": "+4",
+        "meaning": {
+          "materialAdvantage": 4
+        }
+      }
+    ]
+  }
+}
